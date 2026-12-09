@@ -1,0 +1,51 @@
+enable
+configure terminal
+hostname SW1-Core
+
+vlan 10
+ name HR
+exit
+vlan 20
+ name ENGINEERING
+exit
+vlan 30
+ name GUEST
+exit
+vlan 40
+ name SERVER_FARM
+exit
+
+! Trunk to SW2: FastEthernet0/1
+interface fastethernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ no shutdown
+exit
+
+ip routing
+
+interface vlan 10
+ ip address 192.168.10.65 255.255.255.240
+ ip helper-address 192.168.10.82
+ no shutdown
+exit
+
+interface vlan 20
+ ip address 192.168.10.1 255.255.255.224
+ ip helper-address 192.168.10.82
+ no shutdown
+exit
+
+interface vlan 30
+ ip address 192.168.10.33 255.255.255.224
+ ip helper-address 192.168.10.82
+ no shutdown
+exit
+
+interface vlan 40
+ ip address 192.168.10.81 255.255.255.240
+ no shutdown
+exit
+
+end
+write memory

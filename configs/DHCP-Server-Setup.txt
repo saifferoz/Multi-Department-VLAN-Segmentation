@@ -1,0 +1,40 @@
+DHCP SERVER STATIC NETWORK SETTINGS
+IP address:      192.168.10.82
+Subnet mask:     255.255.255.240
+Default gateway: 192.168.10.81
+DNS server:      8.8.8.8
+
+In Packet Tracer: Server > Desktop > IP Configuration.
+Enter the static settings above.
+
+Then open Server > Services > DHCP, turn DHCP On, and create:
+
+Pool: HR
+Default Gateway: 192.168.10.65
+DNS Server: 8.8.8.8
+Start IP: 192.168.10.66
+Subnet Mask: 255.255.255.240
+Maximum Users: 10
+
+Pool: Engineering
+Default Gateway: 192.168.10.1
+DNS Server: 8.8.8.8
+Start IP: 192.168.10.2
+Subnet Mask: 255.255.255.224
+Maximum Users: 20
+
+Pool: Guest
+Default Gateway: 192.168.10.33
+DNS Server: 8.8.8.8
+Start IP: 192.168.10.34
+Subnet Mask: 255.255.255.224
+Maximum Users: 20
+
+Pool: ServerFarm
+Default Gateway: 192.168.10.81
+DNS Server: 8.8.8.8
+Start IP: 192.168.10.83
+Subnet Mask: 255.255.255.240
+Maximum Users: 10
+
+Keep the server static IP (192.168.10.82) outside the DHCP pool.

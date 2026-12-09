@@ -1,0 +1,62 @@
+enable
+configure terminal
+hostname SW2-Access
+
+vlan 10
+ name HR
+exit
+vlan 20
+ name ENGINEERING
+exit
+vlan 30
+ name GUEST
+exit
+vlan 40
+ name SERVER_FARM
+exit
+
+! HR - 4 PCs
+interface range fastethernet0/1-4
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+
+! Engineering - 4 PCs
+interface range fastethernet0/5-8
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+
+! Guest - 3 PCs
+interface range fastethernet0/9-11
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+
+! Server Farm - 2 PCs and 1 server
+interface range fastethernet0/12-14
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+
+! Trunk to SW1: FastEthernet0/15
+interface fastethernet0/15
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ no shutdown
+exit
+
+end
+write memory
