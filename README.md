@@ -23,9 +23,8 @@ DHCP server static IP: `192.168.10.82/28`, gateway `192.168.10.81`.
 
 ## Repository contents
 
-- `docs/Network-Configuration-Guide.docx` — complete editable configuration and verification guide
-- `configs/` — switch CLI configurations and DHCP server setup
-- `addressing/` — VLAN and IP addressing table
+- `docs/Multi_Department_VLAN_Segmentation_Configuration_Guide.pdf` — complete editable configuration and verification guide
+- `configs/` — switches CLI configurations and DHCP server setup
 - `evidence/` — folder for topology and test screenshots
 
 ## Verification commands
